@@ -1,0 +1,6 @@
+Model,Train_Accuracy,Test_Accuracy,CV_Accuracy_Mean,Precision,Recall,F1_Score,ROC_AUC,TN,FP,FN,TP
+Logistic Regression,0.8272,0.8547,0.8305,0.8413,0.7681,0.803,0.8787,100,10,16,53
+Decision Tree (Default),0.9846,0.8101,0.7878,0.7612,0.7391,0.75,0.7852,94,16,18,51
+Decision Tree (Tuned d=4),0.8511,0.838,0.8271,0.803,0.7681,0.7852,0.8758,97,13,16,53
+K-Nearest Neighbors (k=7),0.8483,0.7877,0.8137,0.7541,0.6667,0.7077,0.8572,95,15,23,46
+Random Forest Classifier,0.8989,0.8268,0.8384,0.8276,0.6957,0.7559,0.854,100,10,21,48

@@ -1,0 +1,447 @@
+{
+  "dataset": {
+    "name": "Kaggle Titanic Survival Dataset",
+    "rows": 891,
+    "raw_columns": 12,
+    "engineered_features": [
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare",
+      "FamilySize",
+      "IsAlone",
+      "Pclass",
+      "Sex",
+      "Embarked",
+      "Title"
+    ],
+    "train_rows": 712,
+    "test_rows": 179,
+    "survival_rate": 0.3838,
+    "survived_count": 342,
+    "not_survived_count": 549
+  },
+  "best_model": "Random Forest Classifier",
+  "models": {
+    "Logistic Regression": {
+      "train_accuracy": 0.8272,
+      "cv_accuracy_mean": 0.8305,
+      "cv_accuracy_std": 0.0084,
+      "overfitting_gap": -0.0275,
+      "test": {
+        "accuracy": 0.8547,
+        "precision": 0.8413,
+        "recall": 0.7681,
+        "f1": 0.803,
+        "roc_auc": 0.8787,
+        "confusion_matrix": [
+          [
+            100,
+            10
+          ],
+          [
+            16,
+            53
+          ]
+        ],
+        "tn": 100,
+        "fp": 10,
+        "fn": 16,
+        "tp": 53,
+        "report": {
+          "Did Not Survive": {
+            "precision": 0.8620689655172413,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.8849557522123894,
+            "support": 110.0
+          },
+          "Survived": {
+            "precision": 0.8412698412698413,
+            "recall": 0.7681159420289855,
+            "f1-score": 0.803030303030303,
+            "support": 69.0
+          },
+          "accuracy": 0.8547486033519553,
+          "macro avg": {
+            "precision": 0.8516694033935412,
+            "recall": 0.8386034255599473,
+            "f1-score": 0.8439930276213462,
+            "support": 179.0
+          },
+          "weighted avg": {
+            "precision": 0.8540514260028805,
+            "recall": 0.8547486033519553,
+            "f1-score": 0.8533755511310265,
+            "support": 179.0
+          }
+        }
+      }
+    },
+    "Decision Tree (Default)": {
+      "train_accuracy": 0.9846,
+      "cv_accuracy_mean": 0.7878,
+      "cv_accuracy_std": 0.0267,
+      "overfitting_gap": 0.1745,
+      "test": {
+        "accuracy": 0.8101,
+        "precision": 0.7612,
+        "recall": 0.7391,
+        "f1": 0.75,
+        "roc_auc": 0.7852,
+        "confusion_matrix": [
+          [
+            94,
+            16
+          ],
+          [
+            18,
+            51
+          ]
+        ],
+        "tn": 94,
+        "fp": 16,
+        "fn": 18,
+        "tp": 51,
+        "report": {
+          "Did Not Survive": {
+            "precision": 0.8392857142857143,
+            "recall": 0.8545454545454545,
+            "f1-score": 0.8468468468468469,
+            "support": 110.0
+          },
+          "Survived": {
+            "precision": 0.7611940298507462,
+            "recall": 0.7391304347826086,
+            "f1-score": 0.75,
+            "support": 69.0
+          },
+          "accuracy": 0.8100558659217877,
+          "macro avg": {
+            "precision": 0.8002398720682302,
+            "recall": 0.7968379446640316,
+            "f1-score": 0.7984234234234234,
+            "support": 179.0
+          },
+          "weighted avg": {
+            "precision": 0.8091833331348048,
+            "recall": 0.8100558659217877,
+            "f1-score": 0.8095148220846544,
+            "support": 179.0
+          }
+        }
+      }
+    },
+    "Decision Tree (Tuned d=4)": {
+      "train_accuracy": 0.8511,
+      "cv_accuracy_mean": 0.8271,
+      "cv_accuracy_std": 0.0166,
+      "overfitting_gap": 0.0131,
+      "test": {
+        "accuracy": 0.838,
+        "precision": 0.803,
+        "recall": 0.7681,
+        "f1": 0.7852,
+        "roc_auc": 0.8758,
+        "confusion_matrix": [
+          [
+            97,
+            13
+          ],
+          [
+            16,
+            53
+          ]
+        ],
+        "tn": 97,
+        "fp": 13,
+        "fn": 16,
+        "tp": 53,
+        "report": {
+          "Did Not Survive": {
+            "precision": 0.8584070796460177,
+            "recall": 0.8818181818181818,
+            "f1-score": 0.8699551569506726,
+            "support": 110.0
+          },
+          "Survived": {
+            "precision": 0.803030303030303,
+            "recall": 0.7681159420289855,
+            "f1-score": 0.7851851851851852,
+            "support": 69.0
+          },
+          "accuracy": 0.8379888268156425,
+          "macro avg": {
+            "precision": 0.8307186913381603,
+            "recall": 0.8249670619235836,
+            "f1-score": 0.8275701710679289,
+            "support": 179.0
+          },
+          "weighted avg": {
+            "precision": 0.8370607244142618,
+            "recall": 0.8379888268156425,
+            "f1-score": 0.8372784639237529,
+            "support": 179.0
+          }
+        }
+      }
+    },
+    "K-Nearest Neighbors (k=7)": {
+      "train_accuracy": 0.8483,
+      "cv_accuracy_mean": 0.8137,
+      "cv_accuracy_std": 0.0199,
+      "overfitting_gap": 0.0606,
+      "test": {
+        "accuracy": 0.7877,
+        "precision": 0.7541,
+        "recall": 0.6667,
+        "f1": 0.7077,
+        "roc_auc": 0.8572,
+        "confusion_matrix": [
+          [
+            95,
+            15
+          ],
+          [
+            23,
+            46
+          ]
+        ],
+        "tn": 95,
+        "fp": 15,
+        "fn": 23,
+        "tp": 46,
+        "report": {
+          "Did Not Survive": {
+            "precision": 0.8050847457627118,
+            "recall": 0.8636363636363636,
+            "f1-score": 0.8333333333333334,
+            "support": 110.0
+          },
+          "Survived": {
+            "precision": 0.7540983606557377,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.7076923076923077,
+            "support": 69.0
+          },
+          "accuracy": 0.7877094972067039,
+          "macro avg": {
+            "precision": 0.7795915532092248,
+            "recall": 0.7651515151515151,
+            "f1-score": 0.7705128205128206,
+            "support": 179.0
+          },
+          "weighted avg": {
+            "precision": 0.7854307760846045,
+            "recall": 0.7877094972067039,
+            "f1-score": 0.7849018765219883,
+            "support": 179.0
+          }
+        }
+      }
+    },
+    "Random Forest Classifier": {
+      "train_accuracy": 0.8989,
+      "cv_accuracy_mean": 0.8384,
+      "cv_accuracy_std": 0.011,
+      "overfitting_gap": 0.0721,
+      "test": {
+        "accuracy": 0.8268,
+        "precision": 0.8276,
+        "recall": 0.6957,
+        "f1": 0.7559,
+        "roc_auc": 0.854,
+        "confusion_matrix": [
+          [
+            100,
+            10
+          ],
+          [
+            21,
+            48
+          ]
+        ],
+        "tn": 100,
+        "fp": 10,
+        "fn": 21,
+        "tp": 48,
+        "report": {
+          "Did Not Survive": {
+            "precision": 0.8264462809917356,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.8658008658008658,
+            "support": 110.0
+          },
+          "Survived": {
+            "precision": 0.8275862068965517,
+            "recall": 0.6956521739130435,
+            "f1-score": 0.7559055118110236,
+            "support": 69.0
+          },
+          "accuracy": 0.8268156424581006,
+          "macro avg": {
+            "precision": 0.8270162439441436,
+            "recall": 0.8023715415019763,
+            "f1-score": 0.8108531888059447,
+            "support": 179.0
+          },
+          "weighted avg": {
+            "precision": 0.826885693770687,
+            "recall": 0.8268156424581006,
+            "f1-score": 0.8234389695701445,
+            "support": 179.0
+          }
+        }
+      }
+    }
+  },
+  "decision_tree_depth_tuning": [
+    {
+      "max_depth": 1,
+      "max_depth_label": "1",
+      "train_accuracy": 0.7851,
+      "test_accuracy": 0.7709,
+      "cv_accuracy_mean": 0.7767,
+      "cv_accuracy_std": 0.0138,
+      "overfitting_gap": 0.0142
+    },
+    {
+      "max_depth": 2,
+      "max_depth_label": "2",
+      "train_accuracy": 0.7949,
+      "test_accuracy": 0.7654,
+      "cv_accuracy_mean": 0.7778,
+      "cv_accuracy_std": 0.0249,
+      "overfitting_gap": 0.0296
+    },
+    {
+      "max_depth": 3,
+      "max_depth_label": "3",
+      "train_accuracy": 0.8399,
+      "test_accuracy": 0.8324,
+      "cv_accuracy_mean": 0.826,
+      "cv_accuracy_std": 0.0134,
+      "overfitting_gap": 0.0075
+    },
+    {
+      "max_depth": 4,
+      "max_depth_label": "4",
+      "train_accuracy": 0.8511,
+      "test_accuracy": 0.838,
+      "cv_accuracy_mean": 0.8271,
+      "cv_accuracy_std": 0.0166,
+      "overfitting_gap": 0.0131
+    },
+    {
+      "max_depth": 5,
+      "max_depth_label": "5",
+      "train_accuracy": 0.875,
+      "test_accuracy": 0.7989,
+      "cv_accuracy_mean": 0.8238,
+      "cv_accuracy_std": 0.0191,
+      "overfitting_gap": 0.0761
+    },
+    {
+      "max_depth": 6,
+      "max_depth_label": "6",
+      "train_accuracy": 0.8904,
+      "test_accuracy": 0.8268,
+      "cv_accuracy_mean": 0.817,
+      "cv_accuracy_std": 0.0244,
+      "overfitting_gap": 0.0636
+    },
+    {
+      "max_depth": 8,
+      "max_depth_label": "8",
+      "train_accuracy": 0.9143,
+      "test_accuracy": 0.8045,
+      "cv_accuracy_mean": 0.8182,
+      "cv_accuracy_std": 0.0268,
+      "overfitting_gap": 0.1099
+    },
+    {
+      "max_depth": 10,
+      "max_depth_label": "10",
+      "train_accuracy": 0.9368,
+      "test_accuracy": 0.8156,
+      "cv_accuracy_mean": 0.8058,
+      "cv_accuracy_std": 0.0235,
+      "overfitting_gap": 0.1212
+    },
+    {
+      "max_depth": 12,
+      "max_depth_label": "12",
+      "train_accuracy": 0.9621,
+      "test_accuracy": 0.8268,
+      "cv_accuracy_mean": 0.8081,
+      "cv_accuracy_std": 0.0187,
+      "overfitting_gap": 0.1353
+    },
+    {
+      "max_depth": 15,
+      "max_depth_label": "15",
+      "train_accuracy": 0.9803,
+      "test_accuracy": 0.8212,
+      "cv_accuracy_mean": 0.7923,
+      "cv_accuracy_std": 0.0235,
+      "overfitting_gap": 0.1591
+    },
+    {
+      "max_depth": 20,
+      "max_depth_label": "20",
+      "train_accuracy": 0.9846,
+      "test_accuracy": 0.8101,
+      "cv_accuracy_mean": 0.7878,
+      "cv_accuracy_std": 0.0267,
+      "overfitting_gap": 0.1745
+    },
+    {
+      "max_depth": null,
+      "max_depth_label": "None",
+      "train_accuracy": 0.9846,
+      "test_accuracy": 0.8101,
+      "cv_accuracy_mean": 0.7878,
+      "cv_accuracy_std": 0.0267,
+      "overfitting_gap": 0.1745
+    }
+  ],
+  "best_decision_tree_depth": "4",
+  "decision_tree_tuning_note": "Untuned Decision Tree (max_depth=None) achieved 98.46% train vs 81.01% test (78.78% CV), showing an overfitting gap of 17.45%. Tuning max_depth=4 changed test accuracy to 83.80% (+2.79 pp), CV accuracy to 82.71% (+3.93 pp), and reduced overfitting gap to 1.31%.",
+  "knn_k_tuning": [
+    {
+      "n_neighbors": 3,
+      "train_accuracy": 0.8792,
+      "test_accuracy": 0.838,
+      "cv_accuracy_mean": 0.8025
+    },
+    {
+      "n_neighbors": 5,
+      "train_accuracy": 0.8596,
+      "test_accuracy": 0.8212,
+      "cv_accuracy_mean": 0.8103
+    },
+    {
+      "n_neighbors": 7,
+      "train_accuracy": 0.8483,
+      "test_accuracy": 0.7877,
+      "cv_accuracy_mean": 0.8137
+    },
+    {
+      "n_neighbors": 9,
+      "train_accuracy": 0.8511,
+      "test_accuracy": 0.7933,
+      "cv_accuracy_mean": 0.8137
+    },
+    {
+      "n_neighbors": 11,
+      "train_accuracy": 0.8357,
+      "test_accuracy": 0.7933,
+      "cv_accuracy_mean": 0.8092
+    },
+    {
+      "n_neighbors": 15,
+      "train_accuracy": 0.8301,
+      "test_accuracy": 0.7877,
+      "cv_accuracy_mean": 0.8069
+    }
+  ]
+}

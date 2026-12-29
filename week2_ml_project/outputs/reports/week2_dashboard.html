@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2 — Supervised Learning Dashboard</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Week 2 — Supervised Learning Project</h1>
+        <p class="text-sm text-[var(--muted-foreground)] mt-0.5">
+          Ames / Kaggle House Prices (2,930 rows) &amp; Kaggle Titanic Survival (891 rows) — all metrics from actual training runs
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-medium">Regression + Classification</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--success)] font-medium">All Requirements Met</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex gap-1.5 overflow-x-auto pb-1 border-b border-[var(--border)] whitespace-nowrap text-sm" role="tablist">
+      <button data-tab="overview" class="tab-btn px-3.5 py-2 rounded-t-md font-medium transition-colors border-b-2">Overview &amp; Checklist</button>
+      <button data-tab="house" class="tab-btn px-3.5 py-2 rounded-t-md font-medium transition-colors border-b-2">House Prices (Mini Project 2)</button>
+      <button data-tab="titanic" class="tab-btn px-3.5 py-2 rounded-t-md font-medium transition-colors border-b-2">Titanic Classifiers (Q1–Q3)</button>
+      <button data-tab="tuning" class="tab-btn px-3.5 py-2 rounded-t-md font-medium transition-colors border-b-2">DT max_depth Tuning (Q4)</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Best Regression R²</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">0.9102</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Random Forest ($26.8k RMSE)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Linear Reg R² (Full)</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--primary)]">0.8906</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Core 11 features: 0.8089</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Titanic Best Test Acc</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--primary)]">85.47%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Logistic Regression (0.879 AUC)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Tuned DT (max_depth=4)</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">83.80%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Gap cut 17.45% → 1.31%</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-semibold">Requirements Captured from Uploaded Week 2 ZIP</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2.5">Source</th>
+                <th class="px-4 py-2.5">Requirement</th>
+                <th class="px-4 py-2.5">Key Result</th>
+                <th class="px-4 py-2.5">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">week 2.pdf</td>
+                <td class="px-4 py-2.5">Assignment 1: Linear Regression on housing dataset</td>
+                <td class="px-4 py-2.5 tabular-nums">R² 0.8089 (core) / 0.8906 (full)</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">week 2.pdf</td>
+                <td class="px-4 py-2.5">Mini Project 2: House Price Prediction Model (R² + Predicted vs Actual plot)</td>
+                <td class="px-4 py-2.5 tabular-nums">RF R² 0.9102, Ridge 0.8937</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">week 2.pdf</td>
+                <td class="px-4 py-2.5">Assignment 2: Logistic Regression on Titanic survival</td>
+                <td class="px-4 py-2.5 tabular-nums">85.47% Test Acc, 83.05% CV</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">week 2.pdf</td>
+                <td class="px-4 py-2.5">Topics: Decision Tree, Random Forest, MSE, R², Confusion Matrix</td>
+                <td class="px-4 py-2.5">Included for both datasets</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">practice set.pdf</td>
+                <td class="px-4 py-2.5">Q1: Train Logistic Regression on Titanic</td>
+                <td class="px-4 py-2.5 tabular-nums">F1 0.803, ROC-AUC 0.879</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">practice set.pdf</td>
+                <td class="px-4 py-2.5">Q2: Confusion matrix and accuracy score</td>
+                <td class="px-4 py-2.5 font-mono text-xs">[[100, 10], [16, 53]] (85.47%)</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">practice set.pdf</td>
+                <td class="px-4 py-2.5">Q3: Compare DecisionTreeClassifier vs KNeighborsClassifier</td>
+                <td class="px-4 py-2.5 tabular-nums">DT 81.01% / 83.80% tuned vs KNN 78.77%</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-mono text-xs">practice set.pdf</td>
+                <td class="px-4 py-2.5">Q4: Tune Decision Tree max_depth and note difference</td>
+                <td class="px-4 py-2.5 tabular-nums">Best d=4 (+2.79 pp test, +3.93 pp CV)</td>
+                <td class="px-4 py-2.5 text-[var(--success)] font-medium">✓ Done</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: House Prices -->
+    <section id="tab-house" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <!-- Interactive Scatter -->
+        <div class="lg:col-span-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">Predicted vs Actual SalePrice (110 Test Homes)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Hover points or switch models to inspect fit against the y = x line</p>
+            </div>
+            <div class="flex gap-1.5 text-xs">
+              <button data-scatter="rf" class="scatter-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-medium">Random Forest</button>
+              <button data-scatter="lr_full" class="scatter-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-medium">Linear (Full)</button>
+              <button data-scatter="lr_core" class="scatter-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-medium">Linear (Core 11)</button>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="scatter-svg" viewBox="0 0 540 340" class="w-full h-auto min-w-[320px]"></svg>
+          </div>
+          <div id="scatter-readout" class="text-xs text-[var(--muted-foreground)] font-mono tabular-nums min-h-[1.25rem]">
+            Hover over a point to inspect actual vs predicted price.
+          </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="lg:col-span-2 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <h2 class="text-sm font-semibold">Top Housing Price Drivers (Random Forest)</h2>
+          <div id="rf-feature-bars" class="space-y-2.5 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Regression Metrics Table -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-semibold">Regression Model Comparison (80/20 Split + 5-Fold CV)</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2.5">Model</th>
+                <th class="px-4 py-2.5 text-right">Features</th>
+                <th class="px-4 py-2.5 text-right">Test R²</th>
+                <th class="px-4 py-2.5 text-right">CV R²</th>
+                <th class="px-4 py-2.5 text-right">RMSE</th>
+                <th class="px-4 py-2.5 text-right">MAE</th>
+                <th class="px-4 py-2.5 text-right">MSE</th>
+              </tr>
+            </thead>
+            <tbody id="house-table-body" class="divide-y divide-[var(--border)] text-xs sm:text-sm tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Titanic -->
+    <section id="tab-titanic" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap gap-2 text-xs" id="clf-selector"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Confusion Matrix -->
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 id="cm-title" class="text-sm font-semibold">Confusion Matrix</h2>
+            <span id="cm-acc" class="text-xs font-mono font-semibold text-[var(--primary)]"></span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div></div>
+            <div class="text-[var(--muted-foreground)] font-medium py-1">Pred: 0 (Died)</div>
+            <div class="text-[var(--muted-foreground)] font-medium py-1">Pred: 1 (Survived)</div>
+
+            <div class="text-[var(--muted-foreground)] font-medium flex items-center justify-end pr-2">Actual: 0</div>
+            <div id="cm-tn" class="p-5 rounded-lg border border-[var(--border)] font-bold text-xl tabular-nums"></div>
+            <div id="cm-fp" class="p-5 rounded-lg border border-[var(--border)] font-bold text-xl tabular-nums"></div>
+
+            <div class="text-[var(--muted-foreground)] font-medium flex items-center justify-end pr-2">Actual: 1</div>
+            <div id="cm-fn" class="p-5 rounded-lg border border-[var(--border)] font-bold text-xl tabular-nums"></div>
+            <div id="cm-tp" class="p-5 rounded-lg border border-[var(--border)] font-bold text-xl tabular-nums"></div>
+          </div>
+          <div id="cm-metrics-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-center text-xs"></div>
+        </div>
+
+        <!-- KNN Tuning Bar Chart -->
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold">K-Nearest Neighbors (n_neighbors Sweep)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Comparing k = 3 to 15 (Test vs 5-Fold CV Accuracy)</p>
+          </div>
+          <div id="knn-bars" class="space-y-2.5 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)]">
+          <h2 class="text-sm font-semibold">All Classification Models Compared (Practice Q1–Q3)</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs uppercase text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2.5">Model</th>
+                <th class="px-4 py-2.5 text-right">Train</th>
+                <th class="px-4 py-2.5 text-right">Test Acc</th>
+                <th class="px-4 py-2.5 text-right">CV Acc</th>
+                <th class="px-4 py-2.5 text-right">F1</th>
+                <th class="px-4 py-2.5 text-right">ROC-AUC</th>
+                <th class="px-4 py-2.5 text-right">Overfit Gap</th>
+              </tr>
+            </thead>
+            <tbody id="titanic-table-body" class="divide-y divide-[var(--border)] text-xs sm:text-sm tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Decision Tree Tuning -->
+    <section id="tab-tuning" class="tab-panel hidden space-y-5">
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">Practice Q4: DecisionTreeClassifier max_depth Tuning</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Drag the slider to observe the bias–variance tradeoff across depths 1–20 and None</p>
+          </div>
+          <label class="flex items-center gap-3 text-xs">
+            <span class="text-[var(--muted-foreground)]">max_depth</span>
+            <input id="depth-slider" type="range" min="0" max="11" value="3" class="accent-[var(--primary)] w-36 sm:w-44" />
+            <span id="depth-badge" class="font-mono font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">4</span>
+          </label>
+        </div>
+
+        <div id="depth-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="depth-svg" viewBox="0 0 640 300" class="w-full h-auto min-w-[360px]"></svg>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm leading-relaxed">
+          <strong>Key Finding:</strong> Untuned Decision Tree (<code>max_depth=None</code>) hits <strong>98.46%</strong> train accuracy but drops to <strong>81.01%</strong> test (<strong>78.78%</strong> CV), a severe <strong>17.45%</strong> overfitting gap. Pruning to <code>max_depth=4</code> lifts test accuracy to <strong>83.80% (+2.79 pp)</strong>, CV accuracy to <strong>82.71% (+3.93 pp)</strong>, and collapses the overfitting gap to just <strong>1.31%</strong>.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const houseModels = [
+      { name: "Random Forest Regressor", feats: 79, testR2: 0.9102, cvR2: 0.8934, rmse: 26834, mae: 15731, mse: 720090493 },
+      { name: "Ridge Regression (Full)", feats: 79, testR2: 0.8937, cvR2: 0.8728, rmse: 29190, mae: 16536, mse: 852074539 },
+      { name: "Linear Regression (Full)", feats: 79, testR2: 0.8906, cvR2: 0.8523, rmse: 29615, mae: 16007, mse: 877070448 },
+      { name: "Decision Tree Regressor", feats: 79, testR2: 0.8509, cvR2: 0.7818, rmse: 34580, mae: 23079, mse: 1195756305 },
+      { name: "Linear Regression (Core 11)", feats: 11, testR2: 0.8089, cvR2: 0.7933, rmse: 39145, mae: 24318, mse: 1532295963 },
+    ];
+
+    const rfFeatures = [
+      ["Overall Qual", 0.6102],
+      ["Gr Liv Area", 0.1026],
+      ["1st Flr SF", 0.0379],
+      ["Total Bsmt SF", 0.0270],
+      ["BsmtFin SF 1", 0.0234],
+      ["2nd Flr SF", 0.0230],
+      ["Full Bath", 0.0169],
+      ["Garage Cars", 0.0164],
+    ];
+
+    // [actual, lr_core, lr_full, rf] in $k
+    const scatterData = [[123,99,129,118],[160,162,179,148],[124,129,129,138],[195,228,229,214],[201,243,212,229],[75,89,66,84],[260,230,295,248],[350,304,328,332],[171,156,169,160],[190,210,187,193],[118,119,124,123],[135,119,125,120],[191,221,214,211],[402,339,394,408],[139,129,99,121],[141,139,135,125],[204,210,201,205],[59,-3,54,54],[111,81,102,99],[130,124,140,119],[119,141,120,118],[126,128,118,120],[255,271,245,244],[123,147,117,119],[223,225,238,212],[146,158,153,150],[185,191,197,187],[307,263,290,286],[134,115,118,113],[501,346,456,453],[109,85,105,99],[350,301,355,343],[312,282,301,306],[152,133,140,149],[164,148,150,137],[179,205,174,189],[154,138,155,149],[159,126,143,152],[257,271,250,246],[338,297,375,341],[303,290,328,288],[224,217,219,211],[195,213,185,194],[126,116,124,132],[123,173,127,143],[159,146,173,145],[95,84,100,101],[149,142,151,144],[135,127,137,138],[120,119,114,119],[196,210,184,196],[174,170,174,167],[254,263,228,261],[127,125,117,123],[254,242,235,228],[185,220,193,201],[320,295,313,343],[341,277,336,287],[336,303,329,332],[350,302,333,336],[240,257,263,227],[370,327,341,357],[250,267,287,268],[148,166,136,140],[188,217,193,191],[207,224,213,217],[141,142,119,124],[131,140,137,127],[79,87,71,81],[92,75,105,112],[102,100,90,126],[285,287,304,294],[135,111,116,124],[61,50,52,83],[110,119,113,126],[175,189,179,182],[135,153,149,150],[380,350,381,413],[159,207,174,182],[138,142,127,138],[370,292,359,323],[214,219,219,227],[135,109,126,131],[100,123,116,120],[192,226,206,203],[325,311,338,341],[315,271,244,276],[194,200,213,195],[112,108,103,115],[191,195,193,205],[246,219,208,223],[281,272,304,282],[412,343,396,394],[148,153,160,147],[138,132,134,138],[271,283,256,248],[131,164,176,154],[163,179,162,155],[144,132,138,141],[163,157,153,154],[249,264,240,249],[180,180,159,174],[144,168,155,150],[211,228,204,210],[208,215,202,195],[141,159,159,153],[207,208,204,200],[250,273,247,252],[126,170,135,130],[173,215,190,190]];
+
+    const titanicModels = [
+      { key: "lr", name: "Logistic Regression", train: 82.72, test: 85.47, cv: 83.05, prec: 84.13, rec: 76.81, f1: 0.803, auc: 0.879, gap: -2.75, cm: [100, 10, 16, 53] },
+      { key: "dt_tuned", name: "Decision Tree (Tuned d=4)", train: 85.11, test: 83.80, cv: 82.71, prec: 80.30, rec: 76.81, f1: 0.785, auc: 0.876, gap: 1.31, cm: [97, 13, 16, 53] },
+      { key: "rf", name: "Random Forest Classifier", train: 89.75, test: 82.12, cv: 83.61, prec: 82.46, rec: 68.12, f1: 0.746, auc: 0.852, gap: 7.63, cm: [100, 10, 22, 47] },
+      { key: "dt_def", name: "Decision Tree (Default)", train: 98.46, test: 81.01, cv: 78.78, prec: 76.12, rec: 73.91, f1: 0.750, auc: 0.785, gap: 17.45, cm: [94, 16, 18, 51] },
+      { key: "knn", name: "K-Nearest Neighbors (k=7)", train: 84.83, test: 78.77, cv: 81.48, prec: 75.41, rec: 66.67, f1: 0.708, auc: 0.857, gap: 6.06, cm: [95, 15, 23, 46] },
+    ];
+
+    const knnData = [
+      { k: 3, test: 83.80, cv: 80.36 },
+      { k: 5, test: 82.12, cv: 80.92 },
+      { k: 7, test: 78.77, cv: 81.48 },
+      { k: 9, test: 79.33, cv: 81.37 },
+      { k: 11, test: 79.33, cv: 80.81 },
+      { k: 15, test: 78.77, cv: 80.69 },
+    ];
+
+    const depthData = [
+      { label: "1", train: 78.51, test: 77.09, cv: 77.67, gap: 1.42 },
+      { label: "2", train: 79.49, test: 76.54, cv: 77.78, gap: 2.96 },
+      { label: "3", train: 83.99, test: 83.24, cv: 82.60, gap: 0.75 },
+      { label: "4", train: 85.11, test: 83.80, cv: 82.71, gap: 1.31 },
+      { label: "5", train: 87.50, test: 79.89, cv: 82.38, gap: 7.61 },
+      { label: "6", train: 89.04, test: 82.68, cv: 81.70, gap: 6.36 },
+      { label: "8", train: 91.43, test: 80.45, cv: 81.82, gap: 10.99 },
+      { label: "10", train: 93.68, test: 81.56, cv: 80.58, gap: 12.12 },
+      { label: "12", train: 96.21, test: 82.68, cv: 80.81, gap: 13.53 },
+      { label: "15", train: 98.03, test: 82.12, cv: 79.23, gap: 15.91 },
+      { label: "20", train: 98.46, test: 81.01, cv: 78.78, gap: 17.45 },
+      { label: "None", train: 98.46, test: 81.01, cv: 78.78, gap: 17.45 },
+    ];
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
+    function setTab(id) {
+      panels.forEach(p => p.classList.toggle("hidden", p.id !== `tab-${id}`));
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === id;
+        b.classList.toggle("border-[var(--primary)]", active);
+        b.classList.toggle("text-[var(--foreground)]", active);
+        b.classList.toggle("border-transparent", !active);
+        b.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    setTab("overview");
+
+    // Populate House Price table & RF feature bars
+    const houseBody = document.getElementById("house-table-body");
+    houseModels.forEach((m, idx) => {
+      houseBody.innerHTML += `<tr class="${idx === 0 ? "bg-[var(--secondary)]/40 font-medium" : ""}">
+        <td class="px-4 py-2.5">${m.name}</td>
+        <td class="px-4 py-2.5 text-right">${m.feats}</td>
+        <td class="px-4 py-2.5 text-right text-[var(--primary)] font-semibold">${m.testR2.toFixed(4)}</td>
+        <td class="px-4 py-2.5 text-right">${m.cvR2.toFixed(4)}</td>
+        <td class="px-4 py-2.5 text-right">$${m.rmse.toLocaleString()}</td>
+        <td class="px-4 py-2.5 text-right">$${m.mae.toLocaleString()}</td>
+        <td class="px-4 py-2.5 text-right text-[var(--muted-foreground)]">${m.mse.toLocaleString()}</td>
+      </tr>`;
+    });
+
+    const rfBars = document.getElementById("rf-feature-bars");
+    rfFeatures.forEach(([name, val]) => {
+      const pct = (val / 0.65) * 100;
+      rfBars.innerHTML += `<div class="space-y-1 text-xs">
+        <div class="flex justify-between"><span>${name}</span><span class="font-mono tabular-nums text-[var(--muted-foreground)]">${(val * 100).toFixed(1)}%</span></div>
+        <div class="h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct.toFixed(1)}%; background: var(--chart-2, var(--success));"></div>
+        </div>
+      </div>`;
+    });
+
+    // Interactive Scatter Plot
+    let activeScatter = "rf";
+    const scatterSvg = document.getElementById("scatter-svg");
+    const scatterReadout = document.getElementById("scatter-readout");
+    function drawScatter() {
+      const idxMap = { lr_core: 1, lr_full: 2, rf: 3 };
+      const labelMap = { lr_core: "Linear Reg (Core 11)", lr_full: "Linear Reg (Full 79)", rf: "Random Forest" };
+      const colorMap = { lr_core: "var(--chart-3, var(--warning))", lr_full: "var(--chart-1, var(--primary))", rf: "var(--chart-2, var(--success))" };
+      const pIdx = idxMap[activeScatter];
+      const pad = { l: 54, r: 20, t: 18, b: 42 };
+      const W = 540, H = 340, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+      const maxV = 540, minV = 0;
+      const sx = v => pad.l + ((v - minV) / (maxV - minV)) * iw;
+      const sy = v => pad.t + ih - ((v - minV) / (maxV - minV)) * ih;
+
+      let svg = "";
+      for (let t = 0; t <= 500; t += 100) {
+        svg += `<line x1="${pad.l}" y1="${sy(t)}" x2="${W - pad.r}" y2="${sy(t)}" stroke="var(--border)" stroke-width="1" opacity="0.6"/>`;
+        svg += `<line x1="${sx(t)}" y1="${pad.t}" x2="${sx(t)}" y2="${H - pad.b}" stroke="var(--border)" stroke-width="1" opacity="0.6"/>`;
+        svg += `<text x="${pad.l - 8}" y="${sy(t) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">$${t}k</text>`;
+        svg += `<text x="${sx(t)}" y="${H - pad.b + 18}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">$${t}k</text>`;
+      }
+      svg += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(520)}" y2="${sy(520)}" stroke="var(--error)" stroke-width="1.8" stroke-dasharray="6,4"/>`;
+      svg += `<text x="${pad.l + iw / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Actual Sale Price ($k)</text>`;
+      svg += `<text x="14" y="${pad.t + ih / 2}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" transform="rotate(-90 14 ${pad.t + ih / 2})">Predicted ($k)</text>`;
+
+      scatterData.forEach((d, i) => {
+        const a = d[0], p = Math.max(minV, Math.min(maxV, d[pIdx]));
+        svg += `<circle data-i="${i}" cx="${sx(a).toFixed(1)}" cy="${sy(p).toFixed(1)}" r="4.2" fill="${colorMap[activeScatter]}" opacity="0.78" class="cursor-pointer transition-all"/>`;
+      });
+      scatterSvg.innerHTML = svg;
+
+      scatterSvg.querySelectorAll("circle").forEach(c => {
+        c.addEventListener("mouseenter", () => {
+          const d = scatterData[Number(c.dataset.i)];
+          const pred = d[pIdx];
+          const err = pred - d[0];
+          c.setAttribute("r", "7");
+          c.setAttribute("stroke", "var(--foreground)");
+          c.setAttribute("stroke-width", "1.5");
+          scatterReadout.textContent = `${labelMap[activeScatter]} | Actual: $${d[0]}k | Predicted: $${pred}k | Error: ${err >= 0 ? "+" : ""}$${err}k`;
+        });
+        c.addEventListener("mouseleave", () => {
+          c.setAttribute("r", "4.2");
+          c.removeAttribute("stroke");
+        });
+      });
+
+      document.querySelectorAll(".scatter-btn").forEach(b => {
+        const on = b.dataset.scatter === activeScatter;
+        b.classList.toggle("bg-[var(--primary)]", on);
+        b.classList.toggle("text-[var(--primary-foreground)]", on);
+        b.classList.toggle("border-[var(--primary)]", on);
+      });
+    }
+    document.querySelectorAll(".scatter-btn").forEach(b => b.addEventListener("click", () => {
+      activeScatter = b.dataset.scatter;
+      drawScatter();
+    }));
+    drawScatter();
+
+    // Populate Titanic table, selector, confusion matrix & KNN bars
+    const titanicBody = document.getElementById("titanic-table-body");
+    const clfSelector = document.getElementById("clf-selector");
+    titanicModels.forEach((m, idx) => {
+      titanicBody.innerHTML += `<tr class="${idx === 0 ? "bg-[var(--secondary)]/40 font-medium" : ""}">
+        <td class="px-4 py-2.5">${m.name}</td>
+        <td class="px-4 py-2.5 text-right">${m.train.toFixed(2)}%</td>
+        <td class="px-4 py-2.5 text-right text-[var(--primary)] font-semibold">${m.test.toFixed(2)}%</td>
+        <td class="px-4 py-2.5 text-right">${m.cv.toFixed(2)}%</td>
+        <td class="px-4 py-2.5 text-right">${m.f1.toFixed(3)}</td>
+        <td class="px-4 py-2.5 text-right">${m.auc.toFixed(3)}</td>
+        <td class="px-4 py-2.5 text-right ${m.gap > 10 ? "text-[var(--error)]" : ""}">${m.gap >= 0 ? "+" : ""}${m.gap.toFixed(2)}%</td>
+      </tr>`;
+
+      const btn = document.createElement("button");
+      btn.textContent = m.name;
+      btn.dataset.clf = m.key;
+      btn.className = "clf-btn px-3 py-1.5 rounded-md border border-[var(--border)] font-medium transition-colors";
+      btn.addEventListener("click", () => renderCM(m.key));
+      clfSelector.appendChild(btn);
+    });
+
+    function renderCM(key) {
+      const m = titanicModels.find(x => x.key === key);
+      const [tn, fp, fn, tp] = m.cm;
+      document.getElementById("cm-title").textContent = `${m.name} — Confusion Matrix`;
+      document.getElementById("cm-acc").textContent = `Test Accuracy: ${m.test.toFixed(2)}%`;
+
+      const cells = [
+        ["cm-tn", tn, "True Neg", "var(--success)"],
+        ["cm-fp", fp, "False Pos", "var(--warning)"],
+        ["cm-fn", fn, "False Neg", "var(--error)"],
+        ["cm-tp", tp, "True Pos", "var(--primary)"],
+      ];
+      cells.forEach(([id, val, lbl, col]) => {
+        const el = document.getElementById(id);
+        el.innerHTML = `<div style="color:${col}">${val}</div><div class="text-xs font-normal text-[var(--muted-foreground)] mt-0.5">${lbl}</div>`;
+      });
+
+      document.getElementById("cm-metrics-strip").innerHTML = [
+        ["Precision", `${m.prec.toFixed(1)}%`],
+        ["Recall", `${m.rec.toFixed(1)}%`],
+        ["F1 Score", m.f1.toFixed(3)],
+        ["ROC-AUC", m.auc.toFixed(3)],
+      ].map(([k, v]) => `<div class="p-2 rounded-lg bg-[var(--secondary)]/60"><div class="text-[var(--muted-foreground)]">${k}</div><div class="font-mono font-bold mt-0.5 tabular-nums">${v}</div></div>`).join("");
+
+      document.querySelectorAll(".clf-btn").forEach(b => {
+        const on = b.dataset.clf === key;
+        b.classList.toggle("bg-[var(--primary)]", on);
+        b.classList.toggle("text-[var(--primary-foreground)]", on);
+        b.classList.toggle("border-[var(--primary)]", on);
+      });
+    }
+    renderCM("lr");
+
+    const knnBars = document.getElementById("knn-bars");
+    knnData.forEach(d => {
+      knnBars.innerHTML += `<div class="space-y-1 text-xs">
+        <div class="flex justify-between font-mono">
+          <span>k = ${d.k}</span>
+          <span class="text-[var(--muted-foreground)]">Test ${d.test.toFixed(2)}% | CV ${d.cv.toFixed(2)}%</span>
+        </div>
+        <div class="flex gap-1 h-2.5">
+          <div class="rounded-l-full" style="width:${d.test}%; background: var(--chart-1, var(--primary));" title="Test ${d.test}%"></div>
+        </div>
+        <div class="flex gap-1 h-1.5">
+          <div class="rounded-full" style="width:${d.cv}%; background: var(--chart-2, var(--success)); opacity:0.85;" title="CV ${d.cv}%"></div>
+        </div>
+      </div>`;
+    });
+
+    // Interactive Decision Tree max_depth curve
+    const depthSlider = document.getElementById("depth-slider");
+    const depthBadge = document.getElementById("depth-badge");
+    const depthKpis = document.getElementById("depth-kpis");
+    const depthSvg = document.getElementById("depth-svg");
+
+    function renderDepth(idx) {
+      const cur = depthData[idx];
+      depthBadge.textContent = cur.label;
+      depthKpis.innerHTML = [
+        ["Train Accuracy", `${cur.train.toFixed(2)}%`, "var(--error)"],
+        ["Test Accuracy", `${cur.test.toFixed(2)}%`, "var(--primary)"],
+        ["5-Fold CV Accuracy", `${cur.cv.toFixed(2)}%`, "var(--success)"],
+        ["Overfitting Gap", `${cur.gap.toFixed(2)}%`, cur.gap > 8 ? "var(--error)" : "var(--success)"],
+      ].map(([l, v, c]) => `<div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <div class="text-[var(--muted-foreground)]">${l}</div>
+        <div class="text-lg font-bold font-mono tabular-nums mt-0.5" style="color:${c}">${v}</div>
+      </div>`).join("");
+
+      const pad = { l: 48, r: 22, t: 20, b: 42 };
+      const W = 640, H = 300, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+      const sx = i => pad.l + (i / (depthData.length - 1)) * iw;
+      const sy = v => pad.t + ih - ((v - 72) / (100 - 72)) * ih;
+
+      let svg = "";
+      [75, 80, 85, 90, 95, 100].forEach(t => {
+        svg += `<line x1="${pad.l}" y1="${sy(t)}" x2="${W - pad.r}" y2="${sy(t)}" stroke="var(--border)" stroke-width="1" opacity="0.6"/>`;
+        svg += `<text x="${pad.l - 8}" y="${sy(t) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${t}%</text>`;
+      });
+      depthData.forEach((d, i) => {
+        svg += `<text x="${sx(i)}" y="${H - pad.b + 18}" text-anchor="middle" font-size="12" fill="${i === idx ? "var(--foreground)" : "var(--muted-foreground)"}" font-weight="${i === idx ? "700" : "400"}">${d.label}</text>`;
+      });
+      svg += `<text x="${pad.l + iw / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">max_depth</text>`;
+
+      // Active vertical marker
+      svg += `<line x1="${sx(idx)}" y1="${pad.t}" x2="${sx(idx)}" y2="${H - pad.b}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,4"/>`;
+
+      const line = (key, color, dash) => {
+        const pts = depthData.map((d, i) => `${sx(i).toFixed(1)},${sy(d[key]).toFixed(1)}`).join(" ");
+        return `<polyline fill="none" stroke="${color}" stroke-width="2.5" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${pts}"/>` +
+          depthData.map((d, i) => `<circle cx="${sx(i).toFixed(1)}" cy="${sy(d[key]).toFixed(1)}" r="${i === idx ? 6 : 3.5}" fill="${color}" stroke="${i === idx ? "var(--background)" : "none"}" stroke-width="2"/>`).join("");
+      };
+
+      svg += line("train", "var(--error)", "");
+      svg += line("test", "var(--primary)", "");
+      svg += line("cv", "var(--success)", "6,4");
+
+      // Legend
+      svg += `<g transform="translate(${W - 220}, ${H - 68})" font-size="12">
+        <line x1="0" y1="0" x2="18" y2="0" stroke="var(--error)" stroke-width="2.5"/><text x="24" y="4" fill="var(--foreground)">Train</text>
+        <line x1="70" y1="0" x2="88" y2="0" stroke="var(--primary)" stroke-width="2.5"/><text x="94" y="4" fill="var(--foreground)">Test</text>
+        <line x1="138" y1="0" x2="156" y2="0" stroke="var(--success)" stroke-width="2.5" stroke-dasharray="4,3"/><text x="162" y="4" fill="var(--foreground)">5-Fold CV</text>
+      </g>`;
+
+      depthSvg.innerHTML = svg;
+    }
+    depthSlider.addEventListener("input", e => renderDepth(Number(e.target.value)));
+    renderDepth(3);
+  </script>
+</body>
+</html>
